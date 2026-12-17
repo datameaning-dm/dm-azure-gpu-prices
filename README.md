@@ -15,7 +15,7 @@ configs:
 # Azure GPU VM prices per hour, every size and region
 
 Microsoft Azure list prices per hour for every GPU virtual machine size (NC, ND, NG and NV series) in
-every region, checked every Monday against Microsoft's public
+every region, taken from Microsoft's public
 [Azure Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices).
 
 Read it as a page, with the cheapest region for each GPU:
@@ -23,8 +23,13 @@ https://www.datameaning.com/guides/azure-gpu-vm-prices/
 
 Copies are on [Hugging Face](https://huggingface.co/datasets/datameaning/azure-gpu-vm-prices) and
 [Kaggle](https://www.kaggle.com/datasets/datameaning/azure-gpu-vm-prices), updated by the same weekly run.
-The copy here, on GitHub, is the source: every weekly change is a commit, so the price history is the
-git history.
+The copy here, on GitHub, is the source. A run is scheduled every Monday and saves its prices as one commit on the
+branch [`weekly-prices`](https://github.com/datameaning-dm/dm-azure-gpu-prices/tree/weekly-prices), so that branch
+holds the newest prices and the price history. `main` holds the scripts and the prices of its last merge.
+
+Before you rely on a price, read `data/refresh_status.json`: `last_checked` is the last run that passed every check,
+and `last_price_change` is the day a run first saw a price differ. No prices were saved between November 2 and
+December 17, 2026, because the weekly runs could not save their results.
 
 ## Files
 
@@ -34,6 +39,7 @@ git history.
 | `data/azure_gpu_vm_summary.csv` | size | regions, minimum, median and maximum Linux price per hour, cheapest and dearest region, lowest Spot and 3-year rates |
 | `gpu_specs.csv` | size | GPU model, GPU count (and fraction, for partial-GPU sizes), GPU memory, vCPUs, memory, status, and the Microsoft Learn page each row was read from |
 | `data/raw/azure_retail_prices_n_series.csv` | API row | the API's answer as fetched, so every number can be re-run |
+| `data/refresh_status.json` | run | when prices were last checked, when one last changed, and how many differ from the run before |
 | `data/run-output.txt` | run | what the last run printed, checks included |
 
 Prices are USD per hour as the API lists them. `fetched_at` says when. `region_type` marks Azure

@@ -1,9 +1,7 @@
-python 3.12.15
-        HTTP 429, retry-after 60s
-source  https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview fetched 2026-11-02T05:27:00Z: 8313 rows in 9 pages
-prices  data/raw/azure_retail_prices_n_series.csv: 8313 data lines, fetched 2026-11-02T05:27:00Z
+python 3.14.8
+prices  data/raw/azure_retail_prices_n_series.csv: 8469 data lines, fetched 2026-12-17T11:56:55Z
 specs   gpu_specs.csv: 104 sizes ( 30, fpga 3, gpu 70, media 1)
-rows by meter class: linux 1669, linux spot 1549, low priority 1884, windows 1664, windows spot 1547
+rows by meter class: linux 1695, linux spot 1575, low priority 1936, windows 1690, windows spot 1573
 sizes   104 priced; 100 GPU sizes kept; 4 left out as FPGA or media accelerator: Standard_NM16ads_MA35D, Standard_NP10s, Standard_NP20s, Standard_NP40s
 
 Linux pay-as-you-go, USD per hour as the API lists it, 100 GPU sizes, public regions (per GPU-hour = hourly price / GPUs, fraction included)
@@ -13,7 +11,7 @@ Linux pay-as-you-go, USD per hour as the API lists it, 100 GPU sizes, public reg
                      Standard_NV4as_v4    AMD Radeon Instinct MI25    1/8        2       23     0.233      0.291     0.338       1.864    0.043058   0.143738              eastus
                Standard_NV4ads_V710_v5         AMD Radeon Pro V710    1/6        4        7     0.333      0.433     0.483       1.998    0.061538    0.21312              eastus
                     Standard_NC6_Promo                           -      -        -        9     0.396      0.428     0.683           -           -          -              eastus
-                Standard_NV6ads_A10_v5                  NVIDIA A10    1/6        4       37     0.454       0.59     0.908       2.724    0.083899   0.280073           centralus
+                Standard_NV6ads_A10_v5                  NVIDIA A10    1/6        4       41     0.454       0.59     0.908       2.724    0.083899   0.280073           centralus
                    Standard_NV16ahs_v4    AMD Radeon Instinct MI25      -        -        2     0.457     0.5025     0.548           -           -          -         attatlanta1
                      Standard_NV8as_v4    AMD Radeon Instinct MI25    1/4        4       23     0.466      0.582     0.676       1.864    0.086117   0.287475              eastus
                   Standard_NC4as_T4_v3             NVIDIA Tesla T4      1       16       30     0.526      0.631     0.894       0.526      0.0684    0.24743              eastus
@@ -24,7 +22,7 @@ Linux pay-as-you-go, USD per hour as the API lists it, 100 GPU sizes, public reg
                       Standard_NV6s_v2                           -      -        -        2     0.684     0.7255     0.767           -    0.126403          -      southcentralus
                   Standard_NC8as_T4_v3             NVIDIA Tesla T4      1       16       30     0.752      0.902     1.277       0.752      0.0977   0.353741              eastus
                    Standard_NC12_Promo                           -      -        -        9     0.792      0.855     1.366           -           -          -              eastus
-               Standard_NV12ads_A10_v5                  NVIDIA A10    1/3        8       37     0.908       1.18     1.816       2.724    0.167798   0.560145           centralus
+               Standard_NV12ads_A10_v5                  NVIDIA A10    1/3        8       41     0.908       1.18     1.816       2.724    0.167798   0.560145           centralus
                    Standard_NV32ahs_v4    AMD Radeon Instinct MI25      -        -        2     0.913     1.0045     1.096           -           -          -         attatlanta1
                     Standard_NV16as_v4    AMD Radeon Instinct MI25    1/2        8       23     0.932      1.165     1.351       1.864    0.172234   0.574951              eastus
               Standard_NV12ads_V710_v5         AMD Radeon Pro V710    1/2       12        7         1        1.3      1.45           2      0.1848       0.64              eastus
@@ -41,7 +39,7 @@ Linux pay-as-you-go, USD per hour as the API lists it, 100 GPU sizes, public reg
    Standard_NC32ds_xl_RTXPRO6000BSE_v6                           -      -        -        7     1.442      1.442     2.062           -      0.2884    0.89404           centralus
    Standard_NC36ds_xl_RTXPRO6000BSE_v6  NVIDIA RTX PRO 6000 Blackw    1/4       24       23     1.442      1.874     2.092       5.768    0.266482    0.89404           centralus
                    Standard_NC24_Promo                           -      -        -        9     1.584      1.711     2.732           -           -          -              eastus
-               Standard_NV18ads_A10_v5                  NVIDIA A10    1/2       12       37       1.6       2.08       3.2         3.2     0.29568    0.98704           centralus
+               Standard_NV18ads_A10_v5                  NVIDIA A10    1/2       12       41       1.6       2.08       3.2         3.2     0.29568    0.98704           centralus
                   Standard_NC24r_Promo                           -      -        -        9     1.742      1.882     3.006           -           -          -              eastus
                     Standard_NV32as_v4    AMD Radeon Instinct MI25      1       16       23     1.864       2.33     2.703       1.864    0.344467   1.149902              eastus
               Standard_NV24ads_V710_v5         AMD Radeon Pro V710      1       24        7         2        2.6       2.9           2      0.3696       1.28              eastus
@@ -56,12 +54,12 @@ Linux pay-as-you-go, USD per hour as the API lists it, 100 GPU sizes, public reg
    Standard_NC64ds_xl_RTXPRO6000BSE_v6                           -      -        -        7      2.83       2.83     4.047           -       0.566     1.7546           centralus
    Standard_NC72ds_xl_RTXPRO6000BSE_v6  NVIDIA RTX PRO 6000 Blackw    1/2       48       23      2.83       3.68     4.107        5.66    0.522984     1.7546           centralus
                       Standard_NC6s_v3           NVIDIA Tesla V100      1       16       23      3.06      3.978      6.12        3.06    0.565488   1.628226              eastus
-               Standard_NV36ads_A10_v5                  NVIDIA A10      1       24       37       3.2       4.16       6.4         3.2     0.59136    1.97408           centralus
+               Standard_NV36ads_A10_v5                  NVIDIA A10      1       24       41       3.2       4.16       6.4         3.2     0.59136    1.97408           centralus
                 Standard_NG32adms_V620                           -      -        -        7     3.302      4.134     4.784           -     0.61021    1.84912             eastus2
               Standard_NC24ads_A100_v4            NVIDIA A100 PCIe      1       80       27     3.673      4.775     7.346       3.673     0.67877   2.265874              eastus
                  Standard_NC64as_T4_v3             NVIDIA Tesla T4      4       16       30     4.352      5.222     7.383       1.088      0.5645   2.047181              eastus
                Standard_NC32ads_A10_v4                           -      -        -        3       4.4       5.28      5.72           -     0.81312    2.71436             westus3
-              Standard_NV36adms_A10_v5                  NVIDIA A10      1       24       37      4.52      5.876      9.04        4.52    0.835296   2.788388           centralus
+              Standard_NV36adms_A10_v5                  NVIDIA A10      1       24       41      4.52      5.876      9.04        4.52    0.835296   2.788388           centralus
                      Standard_NV48s_v3            NVIDIA Tesla M60      4        8       19      4.56        5.7     8.151        1.14    0.842688   2.425008              eastus
  Standard_NC128lds_xl_RTXPRO6000BSE_v6  NVIDIA RTX PRO 6000 Blackw      -        -        7       5.5        5.5       7.7           -      1.0164       3.41           centralus
  Standard_NC132lds_xl_RTXPRO6000BSE_v6                           -      -        -       14       5.5       7.15      7.98           -      1.0164       3.41              eastus
@@ -70,8 +68,8 @@ Linux pay-as-you-go, USD per hour as the API lists it, 100 GPU sizes, public reg
   Standard_NC128ds_xl_RTXPRO6000BSE_v6  NVIDIA RTX PRO 6000 Blackw      -        -        7      6.38       6.38     9.123           -    1.179024     3.9556           centralus
   Standard_NC132ds_xl_RTXPRO6000BSE_v6                           -      -        -       14      6.38      8.294     9.257           -    1.179024     3.9556              eastus
   Standard_NC144ds_xl_RTXPRO6000BSE_v6  NVIDIA RTX PRO 6000 Blackw      1       96       23      6.38      8.294     9.257        6.38    1.179024     3.9556           centralus
-               Standard_NV72ads_A10_v5                  NVIDIA A10      2       24       37      6.52      8.476     13.04        3.26    1.204896   4.022188           centralus
-              Standard_NC40ads_H100_v5             NVIDIA H100 NVL      1       94       28      6.98      9.074    10.121        6.98    1.418336   4.305962              eastus
+               Standard_NV72ads_A10_v5                  NVIDIA A10      2       24       41      6.52      8.476     13.04        3.26    1.204896   4.022188           centralus
+              Standard_NC40ads_H100_v5             NVIDIA H100 NVL      1       94       29      6.98      9.074    10.121        6.98       1.396   4.305962              eastus
              Standard_NCC40ads_H100_v5             NVIDIA H100 NVL      1       94        4      6.98       7.89       8.9        6.98    1.289904   4.305962             eastus2
               Standard_NC48ads_A100_v4            NVIDIA A100 PCIe      2       80       27     7.346       9.55    14.692       3.673    1.357541   4.531747              eastus
  Standard_NC256lds_xl_RTXPRO6000BSE_v6  NVIDIA RTX PRO 6000 Blackw      -        -        7        11         11      15.4           -      2.0328       6.82           centralus
@@ -83,7 +81,7 @@ Linux pay-as-you-go, USD per hour as the API lists it, 100 GPU sizes, public reg
   Standard_NC256ds_xl_RTXPRO6000BSE_v6  NVIDIA RTX PRO 6000 Blackw      -        -        7     12.76      12.76    18.247           -    2.358048     7.9112           centralus
   Standard_NC264ds_xl_RTXPRO6000BSE_v6                           -      -        -       14     12.76     16.588    18.514           -    2.358048     7.9112              eastus
                     Standard_NC24rs_v3           NVIDIA Tesla V100      4       16       23     13.46     17.503    26.928       3.365    2.487408   7.162066              eastus
-             Standard_NC80adis_H100_v5             NVIDIA H100 NVL      2       94       28     13.96     18.148    20.242        6.98    2.836672   8.611924              eastus
+             Standard_NC80adis_H100_v5             NVIDIA H100 NVL      2       94       29     13.96     18.148    20.242        6.98       2.792   8.611924              eastus
  Standard_NC320lds_xl_RTXPRO6000BSE_v6  NVIDIA RTX PRO 6000 Blackw      -        -        7      14.3       14.3     20.02           -     2.64264      8.866           centralus
  Standard_NC324lds_xl_RTXPRO6000BSE_v6                           -      -        -       14      14.3      18.59    20.748           -     2.64264      8.866              eastus
  Standard_NC336lds_xl_RTXPRO6000BSE_v6  NVIDIA RTX PRO 6000 Blackw      -        -       23      14.3      18.59    20.748           -        2.86      8.866           centralus
@@ -109,7 +107,6 @@ Linux pay-as-you-go, USD per hour as the API lists it, 100 GPU sizes, public reg
         Standard_ND128isr_NDR_GB200_v6  NVIDIA Blackwell GPU (GB20      4      192       19    108.16      135.2    216.32       27.04      108.16          -              eastus
        Standard_ND128isrf_NDR_GB200_v6                           -      -        -        1     124.4      124.4     124.4           -       24.88          -          koreasouth
 
-SELF-CHECK PASSED: 8313 price rows equal the 8313 data lines of the file, one fetch time, one row per size, region and meter, every price above zero in USD per hour, no savings-plan rate above its price, no Spot price above pay-as-you-go; 1646 size and region rows for 100 GPU sizes in 60 regions
-wrote data/raw/azure_retail_prices_n_series.csv
+SELF-CHECK PASSED: 8469 price rows equal the 8469 data lines of the file, one fetch time, one row per size, region and meter, every price above zero in USD per hour, no savings-plan rate above its price, no Spot price above pay-as-you-go; 1672 size and region rows for 100 GPU sizes in 63 regions
 wrote data/azure_gpu_vm_prices.csv
 wrote data/azure_gpu_vm_summary.csv

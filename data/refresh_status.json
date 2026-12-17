@@ -1,0 +1,17 @@
+{
+  "last_checked": "2026-12-17T11:56:55Z",
+  "compared_with": "2026-11-02T05:27:00Z",
+  "rows": 1672,
+  "rows_added": 26,
+  "rows_removed": 0,
+  "changed": {
+    "linux_per_hour": 0,
+    "linux_spot_per_hour": 168,
+    "linux_savings_1y_per_hour": 0,
+    "linux_savings_3y_per_hour": 0,
+    "windows_per_hour": 0,
+    "windows_spot_per_hour": 168
+  },
+  "last_price_change": "2026-12-17T11:56:55Z",
+  "last_pay_as_you_go_change": null
+}
